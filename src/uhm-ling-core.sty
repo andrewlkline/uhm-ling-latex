@@ -211,6 +211,21 @@
   %% not cover DOIs; this follows its recommendation for URLs).
   \definecolor{lsDOIGray}{gray}{0}% expected by langsci-unified
   \DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
+  %% Theses as in the Unified Style Sheet: "Berkeley, CA: University of
+  %% California dissertation." / "São Paulo: Universidade de São Paulo MA
+  %% thesis." (langsci-unified prints "Place: University. (Doctoral
+  %% dissertation)."). Use @thesis with type = {phdthesis} or {mathesis}.
+  \renewbibmacro*{institution+location+type+date}{%
+    \printlist{location}%
+    \iflistundef{institution}{}{\setunit*{\addcolon\space}}%
+    \printlist{institution}%
+    \setunit*{\addspace}%
+    \printfield{type}%
+    \newunit}
+  \DefineBibliographyStrings{english}{%
+    phdthesis = {dissertation},
+    mathesis  = {MA thesis},
+  }
   %% Data citation (Troms\o{} Recommendations): @dataset entries.
   %% Author. Date. Title. Publisher. Locator. Version. (Accessed date.)
   \DeclareBibliographyDriver{dataset}{%
